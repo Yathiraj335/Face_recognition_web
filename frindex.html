@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Detection System</title>
+  <link rel="stylesheet" href="frstyle.css">
+  <style>
+    #uploadResult, #liveResult {
+      margin-top: 15px;
+      padding: 10px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: #111;
+      color: #eee;
+    }
+    video, canvas {
+      border: 2px solid #444;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🤖 AI Detection System</h1>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('imageTab', this)">📷 Image Detection</button>
+    <button class="tab-btn" onclick="openTab('liveTab', this)">🎥 Live Detection</button>
+  </div>
+
+  <!-- Image Upload Tab -->
+  <div id="imageTab" class="tab-content active">
+    <h2>Upload Image</h2>
+    <input type="file" id="uploadInput" accept="image/*">
+    <button onclick="uploadImage()">Detect</button>
+    <div id="uploadResult"><!-- Results from upload will appear here --></div>
+  </div>
+
+  <!-- Live Webcam Tab -->
+  <div id="liveTab" class="tab-content">
+    <h2>Live Webcam Detection</h2>
+    <video id="video" autoplay playsinline></video>
+    <canvas id="overlay"></canvas><br>
+    <button onclick="startLive()">Start Live Detection</button>
+    <div id="liveResult"><!-- Live results will appear here --></div>
+  </div>
+</div>
+
+<script src="frscript.js"></script>
+</body>
+</html>
